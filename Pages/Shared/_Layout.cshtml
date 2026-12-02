@@ -1,0 +1,60 @@
+@{
+    // The content page supplies its own metadata. No profile service or JSON binding.
+    var title = ViewData["Title"]?.ToString() ?? "Portfolio";
+    var description = ViewData["Description"]?.ToString() ?? "Personal developer portfolio.";
+    var canonical = ViewData["CanonicalUrl"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="@description" />
+    <meta name="theme-color" content="#07111f" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:type" content="website" />
+    @if (canonical is not null)
+    {
+        <link rel="canonical" href="@canonical" />
+        <meta property="og:url" content="@canonical" />
+    }
+    <title>@title</title>
+    @if (ViewData["Initial"] is string tabInitial && tabInitial.Length > 0)
+    {
+        var tabSvg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='#6d5bd0'/><text x='32' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' fill='white'>" + System.Net.WebUtility.HtmlEncode(tabInitial) + "</text></svg>";
+        <link rel="icon" href="data:image/svg+xml,@Uri.EscapeDataString(tabSvg)" />
+    }
+        else
+        {
+            <link rel="icon" href="~/images/favicon.svg" type="iamge/svg+xml" asp-append-version="true" />
+        }
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <!-- Tailwind utilities are used throughout every view. No npm build required. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="~/js/tailwind-config.js" asp-append-version="true"></script>
+    <!-- All interface icons use Font Awesome Free. No SVG sprite or other icon library. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <noscript>
+        <style>
+            @@media(max-width:1023px) {
+                #sidebar { display:flex; position:static; width:100%; border:0; padding:1rem; }
+                #sidebar nav { flex-direction:row; flex-wrap:wrap; margin:0; justify-content:center; }
+                #sidebar nav { display:flex; overflow:visible; }
+                #sidebar nav a { min-height:44px; width:auto; padding:0 12px; }
+                #sidebar nav a span { transform:none; }
+                #sidebar > a, #sidebar > button, body [data-mobile-header] { display:none; }
+                body .page-shell { padding-top:0; }
+            }
+        </style>
+    </noscript>
+</head>
+<body class="bg-canvas font-sans text-copy antialiased" data-home="@(ViewData["IsHome"] is true ? "true" : "false")">
+    @RenderBody()
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

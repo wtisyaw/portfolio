@@ -1,0 +1,8 @@
+@page "/status/{code:int}"
+@model StatusModel
+@{ ViewData["Title"] = Model.StatusCodeValue == 404 ? "Page not found" : "Page unavailable"; }
+<section class="mx-auto min-h-[70vh] max-w-4xl px-6 py-24 lg:px-10">
+<p class="mb-4 text-sm tracking-widest text-accent">@Model.StatusCodeValue</p>
+<h1 class="mb-6 text-4xl font-semibold leading-tight">@(Model.StatusCodeValue == 404 ? "A small detour." : "This page is unavailable.")</h1>
+<p class="text-muted">@(Model.StatusCodeValue == 404 ? "The page you are looking for may have moved, or the address may not be quite right." : "Please try again or return to the homepage.")</p><a asp-page="/Index" class="mt-8 inline-flex min-h-[52px] items-center gap-3 rounded-md bg-brand px-6 py-3 text-sm font-medium text-white hover:bg-[#bd1048]">Back to home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</section>

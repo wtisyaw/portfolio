@@ -1,0 +1,8 @@
+@page
+@model ErrorModel
+@{ ViewData["Title"] = "Something went wrong"; }
+<section class="mx-auto min-h-[70vh] max-w-4xl px-6 py-24 lg:px-10">
+<p class="mb-4 text-sm tracking-widest text-accent">SOMETHING WENT WRONG</p>
+<h1 class="mb-6 text-4xl font-semibold leading-tight">Let&#8217;s take a step back.</h1>
+<p class="text-muted">The page could not be loaded. Please try again or return to the homepage.</p><a asp-page="/Index" class="mt-8 inline-flex min-h-[52px] items-center gap-3 rounded-md bg-brand px-6 py-3 text-sm font-medium text-white hover:bg-[#bd1048]">Back to home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>@if (!string.IsNullOrEmpty(Model.RequestId)) { <p class="mt-6 text-xs text-muted">Reference: <code>@Model.RequestId</code>
+</p> }</section>

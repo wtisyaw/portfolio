@@ -1,0 +1,33 @@
+/* Tailwind utilities own the layout, sizing, spacing, colors and typography.
+   Only browser behavior, navigation state, and validation states belong here. */
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #5b4bc4; outline-offset: 5px; }
+::selection { background: #6d5bd0; color: white; }
+a, button { touch-action: manipulation; }
+.nav-link[aria-current="location"] { color: #5b4bc4; background: #ece6fb; }
+.nav-link[aria-current="location"]::after {
+    content: ""; position: absolute; left: 0; top: 25%; bottom: 25%;
+    width: 2px; border-radius: 2px; background: #6d5bd0;
+}
+@media (min-width: 1024px) {
+    .nav-link[aria-current="location"]::after { left: .75rem; right: .75rem; top: auto; bottom: 4px; width: auto; height: 2px; background: #5b4bc4; }
+}
+.input-validation-error { border-color: #5b4bc4 !important; }
+.field-validation-error, .validation-summary-errors { color: #b42318; font-size: .875rem; }
+.validation-summary-valid, .field-validation-valid { display: none; }
+.validation-summary-errors { border: 1px solid #f1b5b0; border-radius: .5rem; padding: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* A project becomes interactive only when its Razor-page URL is configured. */
+.project-link[aria-disabled="true"] {
+    cursor: default;
+}
+.project-link[aria-disabled="true"] img {
+    transform: none !important;
+}
